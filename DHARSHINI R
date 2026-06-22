@@ -1,0 +1,98 @@
+import React from "react";
+
+const sessions = [
+  {
+    id: 1,
+    trainer: "John",
+    session: "React Basics",
+    attendees: 28,
+    total: 30,
+  },
+  {
+    id: 2,
+    trainer: "Priya",
+    session: "Python Programming",
+    attendees: 22,
+    total: 25,
+  },
+  {
+    id: 3,
+    trainer: "Arun",
+    session: "AI Fundamentals",
+    attendees: 18,
+    total: 20,
+  },
+];
+
+function AttendanceDashboard() {
+  const getAttendancePercentage = (attendees, total) => {
+    return ((attendees / total) * 100).toFixed(0);
+  };
+
+  const getStatusColor = (percentage) => {
+    if (percentage >= 90) return "green";
+    if (percentage >= 75) return "orange";
+    return "red";
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Trainer Session Attendance Dashboard</h1>
+
+      <table
+        border="1"
+        cellPadding="10"
+        style={{
+          width: "100%",
+          borderCollapse: "collapse",
+          textAlign: "center",
+        }}
+      >
+        <thead>
+          <tr>
+            <th>Trainer</th>
+            <th>Session</th>
+            <th>Attendees</th>
+            <th>Total Students</th>
+            <th>Attendance %</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {sessions.map((item) => {
+            const percentage = getAttendancePercentage(
+              item.attendees,
+              item.total
+            );
+
+            return (
+              <tr key={item.id}>
+                <td>{item.trainer}</td>
+                <td>{item.session}</td>
+                <td>{item.attendees}</td>
+                <td>{item.total}</td>
+                <td>{percentage}%</td>
+                <td
+                  style={{
+                    color: "white",
+                    backgroundColor: getStatusColor(percentage),
+                    fontWeight: "bold",
+                  }}
+                >
+                  {percentage >= 90
+                    ? "Excellent"
+                    : percentage >= 75
+                    ? "Good"
+                    : "Needs Improvement"}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default AttendanceDashboard;
